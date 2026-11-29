@@ -3,8 +3,9 @@ module.exports = {
     {
       name: "notes-backend",
       cwd: "./backend",
-      script: "app.py",
-      interpreter: "python",
+      script: "./venv/bin/gunicorn",
+      interpreter: "none",
+      args: "--bind 127.0.0.1:5000 --workers 2 --timeout 60 app:app",
       instances: 1,
       exec_mode: "fork",
       autorestart: true,
